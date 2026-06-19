@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝐅𝐋𝐀𝐒𝐇 𝐏𝐎𝐒𝐄 𝐓𝐄𝐁𝐄𝐗 - 𝐅𝐢𝐯𝐞𝐌</title>
+    <link rel="icon" href=https://cdn.discordapp.com/attachments/1516805189653364997/1517438851591962684/logo.png?ex=6a36488e&is=6a34f70e&hm=23f56ff56645e6c2b9a6dd6a2176295fe71780bbf9074499d1157e7b0e03a63c&" type="image/png">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Rajdhani:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        Flash: {
+                            blue: '#0066ff',
+                            black: '#0A0A0B',
+                            gray: '#121214',
+                            lightGray: '#1C1C1F',
+                            accent: '#4d9aff'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        gaming: ['Rajdhani', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'blue-glow': '0 0 20px rgba(0, 81, 255, 0.2)',
+                        'blue-glow-heavy': '0 0 35px rgba(0, 81, 255, 0.2)',
+                        'inner-glow': 'inset 0 0 15px rgba(0, 81, 255, 0.2)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Style CSS externe -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Styles pour agrandir les articles */
+        .shop-item-card {
+            transition: all 0.3s ease;
+            background: rgba(18, 18, 20, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 1.5rem;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        .shop-item-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 102, 255, 0.4);
+            box-shadow: 0 0 40px rgba(0, 81, 255, 0.15);
+        }
+        .shop-item-card .item-image {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .shop-item-card .item-content {
+            padding: 1.5rem;
+        }
+        .shop-item-card .item-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+        .shop-item-card .item-category {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #0066ff;
+            font-weight: 700;
+            font-family: 'Rajdhani', sans-serif;
+        }
+        .shop-item-card .item-price {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #0066ff;
+        }
+        .shop-item-card .item-desc {
+            color: #9ca3af;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .shop-item-card .item-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .shop-item-card .item-code {
+            font-size: 0.65rem;
+            font-family: monospace;
+            color: #6b7280;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .shop-item-card .btn-buy {
+            background: #0066ff;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 0.75rem;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .shop-item-card .btn-buy:hover {
+            background: #4d9aff;
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(0, 81, 255, 0.3);
+        }
+        /* Grille avec des articles plus grands */
+        #shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        @media (min-width: 768px) {
+            #shop-grid {
+                grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            }
+        }
+        @media (min-width: 1024px) {
+            #shop-grid {
+                grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            }
+        }
+        /* Style du modal agrandi */
+        #shop-modal-content {
+            max-width: 600px;
+            padding: 2rem;
+        }
+        #shop-modal-content .modal-image {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .shop-tab.active {
+            background: #0066ff;
+            color: white;
+            border-color: #0066ff;
+            box-shadow: 0 0 30px rgba(0, 81, 255, 0.2);
+        }
+        .shop-tab:not(.active):hover {
+            border-color: rgba(0, 102, 255, 0.3);
+            color: white;
+        }
+        /* Style pour la recherche au-dessus des boutons */
+        .search-filter-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            width: 100%;
+            max-width: 4xl;
+            margin: 0 auto 2rem auto;
+        }
+        .search-wrapper {
+            width: 100%;
+        }
+        .search-wrapper input {
+            width: 100%;
+        }
+        .filter-buttons-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+        }
+        @media (min-width: 768px) {
+            .filter-buttons-wrapper {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body class="bg-Flash-black text-white font-sans antialiased overflow-x-hidden min-h-screen relative">
+
+    <!-- Background Effects -->
+    <div class="fixed inset-0 bg-grid z-0 pointer-events-none"></div>
+    <div class="fixed inset-0 radial-overlay z-0 pointer-events-none"></div>
+
+    <!-- Header -->
+    <header class="sticky top-0 w-full z-50 glass border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="relative w-12 h-12 flex items-center justify-center rounded-lg bg-black/50 border border-Flash-blue/30 p-1 group-hover:border-Flash-blue transition-all duration-300">
+                    <img id="main-logo" src="img/logo.png" alt="Flash" class="object-contain w-full h-full" onerror="this.onerror=null; this.src='https://placehold.co/100x100/121214/0066ff?text=F';">
+                </div>
+                <div>
+                    <span class="font-gaming text-2xl font-extrabold tracking-wider text-white group-hover:text-Flash-blue transition-colors duration-300">Flash <span class="text-Flash-blue">Pose</span></span>
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span class="text-[10px] uppercase tracking-widest text-emerald-400 font-semibold font-gaming">Serveur En Ligne</span>
+                    </div>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold uppercase tracking-wider font-gaming">
+                <a href="#accueil" class="hover:text-Flash-blue transition-colors duration-200 text-white/90">Accueil</a>
+                <a href="#mappings" class="hover:text-Flash-blue transition-colors duration-200 text-white/60">Mappings</a>
+                <a href="#boutique" class="hover:text-Flash-blue transition-colors duration-200 text-white/60">Boutique & Armes</a>
+                <a href="#stats" class="hover:text-Flash-blue transition-colors duration-200 text-white/60">Statistiques</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <a href="https://discord.gg/WDYxQgzqEQ" target="_blank" class="hidden sm:flex items-center gap-2 px-5 py-2.5 bg-[#5865F2] hover:bg-[#4752C4] rounded-lg font-semibold text-sm transition-all duration-300 shadow-md shadow-blue-600/15 font-gaming uppercase tracking-wider">
+                    <i class="fab fa-discord text-base"></i> Discord
+                </a>
+                <button onclick="copyServerIP()" class="flex items-center gap-2 px-5 py-2.5 bg-Flash-blue hover:bg-Flash-accent rounded-lg font-bold text-sm transition-all duration-300 shadow-blue-glow font-gaming uppercase tracking-wider">
+                    <i class="fas fa-play text-xs"></i> Jouer <span class="hidden lg:inline">(Connexion)</span>
+                </button>
+                <button onclick="toggleMobileMenu()" class="md:hidden text-white/80 hover:text-Flash-blue text-xl focus:outline-none ml-2">
+                    <i id="mobile-menu-icon" class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden glass border-t border-Flash-blue/20 absolute left-0 w-full px-4 py-6 space-y-4">
+            <a href="#accueil" onclick="toggleMobileMenu()" class="block text-lg font-semibold font-gaming uppercase tracking-wider text-white hover:text-Flash-blue">Accueil</a>
+            <a href="#mappings" onclick="toggleMobileMenu()" class="block text-lg font-semibold font-gaming uppercase tracking-wider text-white/80 hover:text-Flash-blue">Mappings</a>
+            <a href="#boutique" onclick="toggleMobileMenu()" class="block text-lg font-semibold font-gaming uppercase tracking-wider text-white/80 hover:text-Flash-blue">Boutique & Armes</a>
+            <a href="#stats" onclick="toggleMobileMenu()" class="block text-lg font-semibold font-gaming uppercase tracking-wider text-white/80 hover:text-Flash-blue">Statistiques</a>
+            <div class="pt-4 border-t border-white/5 flex flex-col gap-3">
+                <a href="https://discord.gg/WDYxQgzqEQ" target="_blank" class="flex items-center justify-center gap-2 px-5 py-3 bg-[#5865F2] rounded-lg font-semibold text-sm font-gaming uppercase tracking-wider">
+                    <i class="fab fa-discord"></i> Discord
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="relative pt-12 pb-24 md:pt-20 md:pb-36 overflow-hidden z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left space-y-8">
+                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-Flash-blue/10 border border-Flash-blue/30 text-Flash-blue text-xs font-semibold uppercase tracking-widest font-gaming animate-bounce">
+                        <img src="https://cdn.discordapp.com/emojis/1318728639424106516.gif" alt="gun" class="w-4 h-4 inline-block mr-1.5"> Saison 1 : Arena & Outlaws active
+                    </div>
+                    <h1 class="font-gaming text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-none uppercase">
+                        DOMINE L'ARÈNE SUR<br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-Flash-blue to-Flash-accent text-glow">Flash Pose</span>
+                    </h1>
+                    <p class="text-gray-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+                        L'expérience Pose ultime sur FiveM. Un serveur optimisé à 144 FPS constants, des combats d'une fluidité irréprochable, des voitures de sport importées exclusives, des mappings uniques et des kits d'armes d'élites pour imposer ta loi.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <button onclick="copyServerIP()" class="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 bg-Flash-blue hover:bg-Flash-accent text-white font-extrabold text-base rounded-xl transition-all duration-300 shadow-blue-glow-heavy font-gaming uppercase tracking-wider group hover:scale-[1.02]">
+                            <i class="fas fa-sign-in-alt group-hover:translate-x-1 transition-transform"></i> Rejoindre le serveur
+                        </button>
+                        <a href="https://discord.gg/WDYxQgzqEQ" target="_blank" class="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 bg-white/5 hover:bg-white/10 text-white font-bold text-base rounded-xl transition-all duration-300 border border-white/10 font-gaming uppercase tracking-wider hover:scale-[1.02]">
+                            <img src="https://cdn.discordapp.com/emojis/1488947601834246326.png" alt="BadgeDiscordStaff" class="w-6 h-6 object-contain"> Rejoindre notre Discord
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-3 gap-4 pt-6 max-w-md mx-auto lg:mx-0">
+                        <div class="glass-card p-3 rounded-xl text-center">
+                            <span class="block font-gaming text-2xl font-bold text-Flash-blue">NO LAG</span>
+                            <span class="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">144 FPS Opti</span>
+                        </div>
+                        <div class="glass-card p-3 rounded-xl text-center">
+                            <span class="block font-gaming text-2xl font-bold text-Flash-blue">EXCLUSIF</span>
+                            <span class="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">80+ Armes & Mappings</span>
+                        </div>
+                        <div class="glass-card p-3 rounded-xl text-center">
+                            <span class="block font-gaming text-2xl font-bold text-Flash-blue">0 SEC</span>
+                            <span class="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">Fast Connect</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 flex justify-center relative">
+                    <div class="relative w-full max-w-[420px] glass-card rounded-3xl p-6 border border-Flash-blue/30 shadow-blue-glow flex flex-col space-y-4">
+                        <div class="flex justify-between items-center border-b border-white/5 pb-3">
+                            <span class="font-gaming text-xs font-bold uppercase tracking-wider text-Flash-blue flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-Flash-blue animate-ping"></span>
+                                <i class="fas fa-cube"></i> Item VIP Exclusif
+                            </span>
+                            <span class="text-[10px] text-gray-500 uppercase font-mono tracking-widest">Aperçu 3D interactif</span>
+                        </div>
+                        <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-black/60 border border-white/5 flex flex-col justify-between">
+                            <iframe 
+                                title="Flash Gang pendant" 
+                                class="w-full h-full rounded-2xl relative z-10"
+                                frameborder="0" 
+                                allowfullscreen 
+                                mozallowfullscreen="true" 
+                                webkitallowfullscreen="true" 
+                                allow="autoplay; fullscreen; xr-spatial-tracking" 
+                                xr-spatial-tracking 
+                                execution-while-out-of-viewport 
+                                execution-while-not-rendeblue 
+                                web-share 
+                                src="https://sketchfab.com/models/0a8c4ef6502f49ecbe8ace9f82d5317d/embed?autospin=1&autostart=1&preload=1&transparent=1">
+                            </iframe>
+                        </div>
+                        <div class="text-center pt-1">
+                            <h3 class="font-gaming text-xl font-extrabold text-white uppercase tracking-wider text-glow">HK-UMP</h3>
+                        </div>
+                        <div class="w-full bg-black/50 border border-white/5 rounded-xl p-3 flex justify-between items-center text-sm relative z-10">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-emerald-500 animate-ping absolute"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500 relative"></span>
+                                <span class="font-semibold text-gray-300">Joueurs Connectés</span>
+                            </div>
+                            <span class="font-gaming font-extrabold text-lg text-emerald-400" id="live-players-count">67 / 250</span>
+                        </div>
+                        <button onclick="copyServerIP()" class="w-full py-3 bg-white/5 hover:bg-Flash-blue/25 border border-white/10 hover:border-Flash-blue rounded-xl text-xs font-bold transition-all duration-300 relative z-10 flex items-center justify-center gap-2 uppercase tracking-wide font-gaming">
+                            <i class="far fa-copy"></i> Copier l'IP de connexion
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mappings Section -->
+    <section id="mappings" class="relative py-24 border-t border-white/5 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
+                <span class="text-Flash-blue text-sm font-extrabold uppercase tracking-widest font-gaming block"><i class="fas fa-map-marked-alt"></i> Territoires & Conquêtes</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold font-gaming uppercase tracking-wide text-glow">Mappings exclusifs optimisés</h2>
+                <p class="text-gray-400 text-sm sm:text-base">Combats dans des décors uniques et modélisés pour des affrontements intenses et fluides sans perte de FPS.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass-card rounded-2xl overflow-hidden relative group">
+                    <div class="absolute top-4 left-4 z-10 bg-Flash-blue border border-white/10 font-gaming text-xs font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-md">
+                        <img src="https://cdn.discordapp.com/emojis/934149575168630786.gif" alt="gun" class="w-4 h-4 inline-block mr-1.5"> Zone Pose Intense
+                    </div>
+                    <div class="aspect-video w-full overflow-hidden relative border-b border-white/5">
+                        <img src="img/mapping/alcatraz.png" alt="Prison d'Alcatraz" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x350/121214/0066ff?text=Prison+Alcatraz';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <h3 class="font-gaming text-3xl font-bold uppercase tracking-wide text-white">La Prison d'Alcatraz</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Un complexe pénitencier légendaire réaménagé pour le combat en combat rapproché (CQB). Pièges, couloirs sombres, cours de prison et miradors pour les snipers d'élite.</p>
+                        <div class="flex items-center gap-3 pt-2 text-xs text-Flash-blue font-gaming font-bold uppercase tracking-widest">
+                            <span><i class="fas fa-circle text-[8px] mr-1.5"></i> Spawn Armes</span>
+                            <span><i class="fas fa-circle text-[8px] mr-1.5"></i> Tournoi 5v5</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden relative group">
+                    <div class="absolute top-4 left-4 z-10 bg-Flash-blue border border-white/10 font-gaming text-xs font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-md">
+                        <img src="https://cdn.discordapp.com/emojis/1286690820271112327.gif" alt="gun" class="w-4 h-4 inline-block mr-1.5"> Quartier des Gangs
+                    </div>
+                    <div class="aspect-video w-full overflow-hidden relative border-b border-white/5">
+                        <img src="img/mapping/scarface.png" alt="Villa de Scarface" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x350/121214/0066ff?text=Villa+Scarface';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <h3 class="font-gaming text-3xl font-bold uppercase tracking-wide text-white">La Villa de Scarface</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Prends le contrôle de ce palace luxueux. Parfait pour les assauts de groupe, les prises d'otages et la domination de territoire avec ton gang.</p>
+                        <div class="flex items-center gap-3 pt-2 text-xs text-Flash-blue font-gaming font-bold uppercase tracking-widest">
+                            <span><i class="fas fa-circle text-[8px] mr-1.5"></i> QG Personnalisables</span>
+                            <span><i class="fas fa-circle text-[8px] mr-1.5"></i> Prise de Coffre</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden relative group">
+                    <div class="absolute top-4 left-4 z-10 bg-Flash-blue border border-white/10 font-gaming text-xs font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-md">
+                        <img src="https://cdn.discordapp.com/emojis/1328640202792505357.png" alt="gun" class="w-4 h-4 inline-block mr-1.5"> Zone Urbaine Complexe
+                    </div>
+                    <div class="aspect-video w-full overflow-hidden relative border-b border-white/5">
+                        <img src="img/mapping/favelas.png" alt="Les Favelas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x350/121214/0066ff?text=Favelas+Pose';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <h3 class="font-gaming text-3xl font-bold uppercase tracking-wide text-white">Les Favelas Flash</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Un labyrinthe vertical et chaotique. Idéal pour le Pose urbain avec d'innombrables couvertures, des tyroliennes rapides et des combats intenses sur les toits.</p>
+                        <div class="flex items-center gap-3 pt-2 text-xs text-Flash-blue font-gaming font-bold uppercase tracking-widest">
+                            <span><i class="fas fa-circle text-[8px] mr-1.5"></i> Combat de Toits</span>
+                            <span><i class="fas fa-circle text-[8px] mr-1.5"></i> Haute Verticalité</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-card rounded-2xl overflow-hidden relative group">
+                    <div class="absolute top-4 left-4 z-10 bg-Flash-blue border border-white/10 font-gaming text-xs font-extrabold uppercase tracking-wider px-3 py-1.5 rounded-md">
+                        <i class="fas fa-car-crash mr-1"></i> Course & Combat Véhicules
+                    </div>
+                    <div class="aspect-video w-full overflow-hidden relative border-b border-white/5">
+                        <img src="img/mapping/cayoperico.png" alt="Cayo Perico" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/600x350/121214/0066ff?text=Cayo+Perico+Arena';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black to-transparent"></div>
+                    </div>
+                    <div class="p-6 space-y-3">
+                        <h3 class="font-gaming text-3xl font-bold uppercase tracking-wide text-white">Cayo Perico Arena</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">L'île tropicale réimaginée en immense zone de guerre. Idéal pour les raids de véhicules importés blindés et les missions de capture aériennes ou maritimes.</p>
+                        <div class="flex items-center gap-3 pt-2 text-xs text-Flash-blue font-gaming font-bold uppercase tracking-widest">
+                            <span><i class="fas fa-circle text-[8px] mr-1.5"></i> Combat Véhicules</span>
+                            <span><i class="fas fa-circle text-[8px] mr-1.5"></i> Missions Air/Mer</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section - Recherche au-dessus des boutons -->
+    <section id="boutique" class="relative py-24 bg-black/40 border-t border-white/5 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-12">
+                <span class="text-Flash-blue text-sm font-extrabold uppercase tracking-widest font-gaming block"><i class="fas fa-shopping-cart"></i> Boutique & Équipements</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold font-gaming uppercase tracking-wide text-glow">L'Arsenal Ultime</h2>
+                <p class="text-gray-400 text-sm sm:text-base">Inclus un catalogue de armes dévastatrices</p>
+            </div>
+            
+            <!-- Barre de recherche ET boutons de filtre - Recherche au-dessus -->
+            <div class="search-filter-wrapper max-w-4xl mx-auto mb-10">
+                <!-- Recherche en premier -->
+                <div class="search-wrapper">
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-gray-400">
+                            <i class="fas fa-search text-Flash-blue"></i>
+                        </span>
+                        <input type="text" id="shop-search" oninput="handleSearch()" class="w-full pl-10 pr-4 py-3 bg-black/60 border border-white/10 rounded-xl focus:border-Flash-blue focus:outline-none focus:ring-1 focus:ring-Flash-blue font-semibold text-sm transition-all text-white placeholder-gray-500" placeholder="Rechercher une arme, voiture...">
+                    </div>
+                </div>
+                
+                <!-- Boutons de filtre en dessous -->
+                <div class="filter-buttons-wrapper">
+                    <button onclick="filterShop('all')" id="tab-all" class="shop-tab active px-5 py-2.5 rounded-lg text-xs font-extrabold uppercase tracking-widest border border-Flash-blue bg-Flash-blue text-white shadow-blue-glow transition-all duration-300"><img src="https://cdn.discordapp.com/emojis/1283421852668133388.png" alt="gun" class="w-4 h-4 inline-block mr-1.5">Tout Voir (549)</button>
+                    <button onclick="filterShop('Corps-à-corps')" id="tab-Corps-à-corps" class="shop-tab px-5 py-2.5 rounded-lg text-xs font-extrabold uppercase tracking-widest border border-white/10 bg-white/5 text-white/75 hover:text-white hover:border-Flash-blue/50 transition-all duration-300"><img src="https://cdn.discordapp.com/emojis/1008496500441088070.gif" alt="gun" class="w-4 h-4 inline-block mr-1.5"> Corps-à-corps (88)</button>
+                    <button onclick="filterShop('pistol')" id="tab-pistol" class="shop-tab px-5 py-2.5 rounded-lg text-xs font-extrabold uppercase tracking-widest border border-white/10 bg-white/5 text-white/75 hover:text-white hover:border-Flash-blue/50 transition-all duration-300"><img src="https://cdn.discordapp.com/emojis/969822209180839966.gif" alt="gun" class="w-4 h-4 inline-block mr-1.5"> Pistol (98)</button>
+                    <button onclick="filterShop('Mitraillettes')" id="tab-Mitraillettes" class="shop-tab px-5 py-2.5 rounded-lg text-xs font-extrabold uppercase tracking-widest border border-white/10 bg-white/5 text-white/75 hover:text-white hover:border-Flash-blue/50 transition-all duration-300"><img src="https://cdn.discordapp.com/emojis/969822209180839966.gif" alt="gun" class="w-4 h-4 inline-block mr-1.5"> Mitraillettes (98)</button>
+                    <button onclick="filterShop('Mitrailleuses')" id="tab-Mitrailleuses" class="shop-tab px-5 py-2.5 rounded-lg text-xs font-extrabold uppercase tracking-widest border border-white/10 bg-white/5 text-white/75 hover:text-white hover:border-Flash-blue/50 transition-all duration-300"><img src="https://cdn.discordapp.com/emojis/969822209180839966.gif" alt="gun" class="w-4 h-4 inline-block mr-1.5"> Mitrailleuses (9)</button>
+                    <button onclick="filterShop('Fusilsdassaut')" id="tab-Fusilsdassaut" class="shop-tab px-5 py-2.5 rounded-lg text-xs font-extrabold uppercase tracking-widest border border-white/10 bg-white/5 text-white/75 hover:text-white hover:border-Flash-blue/50 transition-all duration-300"><img src="https://cdn.discordapp.com/emojis/969822209180839966.gif" alt="gun" class="w-4 h-4 inline-block mr-1.5"> Fusils d'assaut (144)</button>
+                    <button onclick="filterShop('Fusilsàpompe')" id="tab-Fusilsàpompe" class="shop-tab px-5 py-2.5 rounded-lg text-xs font-extrabold uppercase tracking-widest border border-white/10 bg-white/5 text-white/75 hover:text-white hover:border-Flash-blue/50 transition-all duration-300"><img src="https://cdn.discordapp.com/emojis/969822209180839966.gif" alt="gun" class="w-4 h-4 inline-block mr-1.5"> Fusils à pompe (35)</button>
+                    <button onclick="filterShop('Fusilsdeprécision')" id="tab-Fusilsdeprécision" class="shop-tab px-5 py-2.5 rounded-lg text-xs font-extrabold uppercase tracking-widest border border-white/10 bg-white/5 text-white/75 hover:text-white hover:border-Flash-blue/50 transition-all duration-300"><img src="https://cdn.discordapp.com/emojis/969822209180839966.gif" alt="gun" class="w-4 h-4 inline-block mr-1.5"> Fusils de précision (35)</button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="shop-grid"></div>
+            <div id="shop-empty" class="hidden text-center py-16 space-y-4">
+                <div class="text-4xl text-Flash-blue"><i class="fas fa-question-circle"></i></div>
+                <h3 class="font-gaming text-2xl font-bold uppercase text-white">Aucun produit trouvé</h3>
+                <p class="text-gray-500 text-sm">Essaye de modifier ta recherche ou change de catégorie.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="stats" class="relative py-12 border-y border-white/5 glass z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="text-center space-y-2">
+                    <span class="block text-4xl sm:text-5xl font-extrabold font-gaming text-white text-glow">140+</span>
+                    <span class="block text-xs sm:text-sm text-gray-400 uppercase tracking-widest font-semibold">Objectif de joueurs</span>
+                </div>
+                <div class="text-center space-y-2">
+                    <span class="block text-4xl sm:text-5xl font-extrabold font-gaming text-white text-glow">144Hz</span>
+                    <span class="block text-xs sm:text-sm text-gray-400 uppercase tracking-widest font-semibold">Tickrate & FPS Opti</span>
+                </div>
+                <div class="text-center space-y-2">
+                    <span class="block text-4xl sm:text-5xl font-extrabold font-gaming text-white text-glow">99.9%</span>
+                    <span class="block text-xs sm:text-sm text-gray-400 uppercase tracking-widest font-semibold">Uptime Serveur</span>
+                </div>
+                <div class="text-center space-y-2">
+                    <span class="block text-4xl sm:text-5xl font-extrabold font-gaming text-white text-glow">ACTIF</span>
+                    <span class="block text-xs sm:text-sm text-gray-400 uppercase tracking-widest font-semibold">Membres Discord</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Banner -->
+    <section class="relative py-20 z-10 overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass border border-Flash-blue/30 rounded-3xl p-8 md:p-12 text-center space-y-8 relative overflow-hidden shadow-blue-glow">
+                <div class="absolute -right-24 -bottom-24 w-64 h-64 bg-Flash-blue rounded-full blur-3xl opacity-15"></div>
+                <div class="relative z-10 max-w-2xl mx-auto space-y-4">
+                    <h2 class="font-gaming text-4xl sm:text-5xl font-extrabold uppercase tracking-wide">La rue n'attend que toi</h2>
+                    <p class="text-gray-400 text-sm sm:text-base">Rejoins dès maintenant notre communauté de passionnés de Pose. Fais-toi un nom et domine le classement 𝐅𝐋𝐀𝐒𝐇 𝐏𝐎𝐒𝐄.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 relative z-10">
+                    <button onclick="copyServerIP()" class="w-full sm:w-auto px-8 py-4 bg-Flash-blue hover:bg-Flash-accent text-white font-extrabold text-base rounded-xl transition-all duration-300 shadow-blue-glow font-gaming uppercase tracking-wider">
+                        <i class="fas fa-play mr-2"></i> Rejoindre Directement
+                    </button>
+                    <a href="https://discord.gg/WDYxQgzqEQ" target="_blank" class="w-full sm:w-auto px-8 py-4 bg-[#5865F2] hover:bg-[#4752C4] text-white font-extrabold text-base rounded-xl transition-all duration-300 font-gaming uppercase tracking-wider flex items-center justify-center gap-2">
+                        <i class="fab fa-discord"></i> Rejoindre notre Discord
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative bg-Flash-black border-t border-white/5 pt-16 pb-8 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+                <div class="space-y-4 md:col-span-2">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-black/50 border border-Flash-blue/30 p-1">
+                            <img src="img/logo.png" alt="Flash" class="object-contain w-full h-full" onerror="this.onerror=null; this.src='https://placehold.co/100x100/121214/0066ff?text=F';">
+                        </div>
+                        <span class="font-gaming text-2xl font-extrabold tracking-wider text-white">Flash <span class="text-Flash-blue">Pose</span></span>
+                    </div>
+                    <p class="text-gray-400 text-xs leading-relaxed max-w-sm">𝐅𝐋𝐀𝐒𝐇 𝐏𝐎𝐒𝐄 est un serveur de jeu compétitif FiveM. Nous assurons la meilleure qualité et fluidité de combat possible avec un catalogue complet d'activités Pose.</p>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="font-gaming text-lg font-bold uppercase tracking-wider text-white">Liens utiles</h4>
+                    <ul class="space-y-2 text-sm text-gray-400 font-medium">
+                        <li><a href="#accueil" class="hover:text-Flash-blue transition-colors">Accueil</a></li>
+                        <li><a href="#mappings" class="hover:text-Flash-blue transition-colors">Mappings</a></li>
+                        <li><a href="#boutique" class="hover:text-Flash-blue transition-colors">Boutique Officielle</a></li>
+                        <li><a href="https://discord.gg/WDYxQgzqEQ" target="_blank" class="hover:text-Flash-blue transition-colors">Discord</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-4">
+                    <h4 class="font-gaming text-lg font-bold uppercase tracking-wider text-white">Contact & Support</h4>
+                    <p class="text-gray-400 text-xs leading-relaxed">Pour toute demande, partenariat ou support, merci d'ouvrir un ticket sur notre serveur Discord officiel.</p>
+                    <a href="https://discord.gg/WDYxQgzqEQ" target="_blank" class="inline-flex items-center gap-2 text-xs font-semibold uppercase font-gaming text-Flash-blue hover:text-white transition-colors">
+                        Ouvrir un ticket Discord <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>&copy; 2026 𝐅𝐋𝐀𝐒𝐇 𝐏𝐎𝐒𝐄. Tous droits réservés. <br> Site réalisé par <a href="https://discord.com/users/brvzil" style="color: #5865F2; text-decoration: none;">@brvzil</a><br> Pour toutes demandes de site web passer par Discord : brvzil</p>
+                <p class="text-[10px] text-gray-600 max-w-md text-center sm:text-right">𝐅𝐋𝐀𝐒𝐇 𝐏𝐎𝐒𝐄 n'est en aucun cas affilié à Rockstar Games, Take-Two Interactive ou Cfx.re.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div id="shop-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+        <div class="relative glass max-w-lg w-full rounded-2xl p-6 md:p-8 space-y-6 shadow-blue-glow transform scale-95 transition-transform duration-300" id="shop-modal-content">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-400 hover:text-Flash-blue text-xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="space-y-2">
+                <span class="text-Flash-blue text-xs font-extrabold uppercase tracking-widest font-gaming block"><i class="fas fa-shopping-cart"></i> Demande d'acquisition</span>
+                <h3 class="font-gaming text-3xl font-extrabold uppercase tracking-wide text-white" id="modal-title">Nom de l'objet</h3>
+                <div class="inline-block bg-white/5 border border-white/10 px-3 py-1.5 rounded-md text-glow font-gaming text-lg font-extrabold text-Flash-blue" id="modal-price">0.00 €</div>
+            </div>
+            <p class="text-gray-400 text-sm leading-relaxed" id="modal-desc">Description de l'article sélectionné.</p>
+            <div class="bg-black/50 border border-white/5 rounded-xl p-4 space-y-3">
+                <h4 class="font-gaming text-sm font-bold uppercase tracking-wider text-white"><i class="fab fa-discord text-blue-400"></i> Comment finaliser l'achat ?</h4>
+                <ol class="list-decimal list-inside text-xs text-gray-400 space-y-2 leading-normal">
+                    <li>Rejoins notre serveur Discord officiel.</li>
+                    <li>Rends-toi dans le salon <span class="text-white">#🎟️-ticket-boutique</span>.</li>
+                    <li>Crée un ticket d'achat de boutique.</li>
+                    <li>Donne le code d'article ci-dessous à un administrateur.</li>
+                </ol>
+            </div>
+            <div class="space-y-2">
+                <span class="text-[10px] text-gray-500 uppercase tracking-widest font-semibold block">Code de l'article (à copier)</span>
+                <div class="flex items-center gap-2 bg-black/60 border border-Flash-blue/30 rounded-lg p-3">
+                    <code class="text-xs text-gray-300 font-mono flex-1 select-all" id="modal-item-code">Flash-TICKET-XXX</code>
+                    <button onclick="copyItemCode()" class="text-gray-400 hover:text-Flash-blue text-sm px-2 py-1 bg-white/5 hover:bg-white/10 rounded border border-white/10" title="Copier le code">
+                        <i class="far fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
+                <a id="modal-discord-btn" href="https://discord.gg/WDYxQgzqEQ" target="_blank" class="w-full sm:flex-1 py-3.5 bg-[#5865F2] hover:bg-[#4752C4] rounded-xl font-bold font-gaming text-sm text-center uppercase tracking-wider flex items-center justify-center gap-2">
+                    <i class="fab fa-discord"></i> Ouvrir ticket boutique
+                </a>
+                <button onclick="closeModal()" class="w-full sm:w-auto px-6 py-3.5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl font-semibold font-gaming text-sm uppercase tracking-wider">
+                    Annuler
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Player -->
+    <audio id="audio-player"></audio>
+    <div id="cyber-player" class="fixed bottom-6 left-6 z-50 glass border border-Flash-blue/30 rounded-2xl p-4 shadow-blue-glow flex items-center gap-4 max-w-xs transition-all duration-300 transform translate-y-0 pointer-events-auto">
+        <div id="player-disk-container" class="relative w-12 h-12 rounded-full overflow-hidden border border-Flash-blue/50 flex-shrink-0 bg-black/60 shadow-blue-glow cursor-pointer" onclick="if(isMinimized) togglePlayerMinimize();">
+            <img id="player-cover" src="music/cover.png" alt="Cover" class="w-full h-full object-cover transition-transform duration-500" onerror="this.onerror=null; this.src='https://placehold.co/100x100/121214/0066ff?text=F';">
+            <div class="absolute inset-1/2 -translate-x-1/2 -translate-y-1/2 w-3 h-3 bg-Flash-black rounded-full border border-Flash-blue/50"></div>
+        </div>
+        <div id="player-info-controls" class="flex-1 min-w-[160px] flex flex-col justify-center">
+            <p id="player-title" class="font-gaming text-sm font-bold uppercase tracking-wider text-white truncate max-w-[150px]">Flash Theme 1</p>
+            <p id="player-status" class="text-[9px] text-gray-500 uppercase tracking-widest font-semibold">En pause</p>
+            <div class="flex items-center gap-2 mt-1.5">
+                <button onclick="prevTrack()" class="text-gray-400 hover:text-Flash-blue text-xs transition-colors" title="Précédent">
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                <button onclick="togglePlay()" id="player-play-btn" class="w-7 h-7 rounded-full bg-Flash-blue hover:bg-Flash-accent flex items-center justify-center text-white text-[10px] transition-all duration-300 shadow-blue-glow" title="Lire / Pause">
+                    <i class="fas fa-play ml-0.5" id="play-icon"></i>
+                </button>
+                <button onclick="nextTrack()" class="text-gray-400 hover:text-Flash-blue text-xs transition-colors" title="Suivant">
+                    <i class="fas fa-step-forward"></i>
+                </button>
+                <div class="flex items-center gap-1 ml-auto group/vol relative">
+                    <i class="fas fa-volume-up text-[10px] text-gray-500 group-hover/vol:text-Flash-blue"></i>
+                    <input type="range" id="player-volume" min="0" max="1" step="0.1" value="0.5" oninput="setVolume(this.value)" class="w-10 h-1 bg-white/10 rounded-lg appearance-none cursor-pointer accent-Flash-blue">
+                </div>
+            </div>
+        </div>
+        <button onclick="togglePlayerMinimize()" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-Flash-gray border border-white/10 hover:border-Flash-blue flex items-center justify-center text-[8px] text-gray-400 hover:text-white transition-all">
+            <i id="minimize-icon" class="fas fa-minus"></i>
+        </button>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
+
+    <!-- Script JS externe -->
+    <script src="script.js"></script>
+
+    <script>
+        // Données des articles de la boutique (version agrandie)
+        const shopItems = [
+            // Corps-à-corps (88)
+            { id: 1, name: "Couteau de Combat", category: "Corps-à-corps", price: "5.99", desc: "Couteau tactique pour les combats rapprochés. Idéal pour les éliminations silencieuses.", image: "https://placehold.co/600x350/121214/0066ff?text=Couteau+Combat", code: "FLASH-CQC-001" },
+            { id: 2, name: "Machette", category: "Corps-à-corps", price: "7.99", desc: "Machette lourde pour des attaques dévastatrices. Parfaite pour les assauts de groupe.", image: "https://placehold.co/600x350/121214/0066ff?text=Machette", code: "FLASH-CQC-002" },
+            { id: 3, name: "Hache de Jet", category: "Corps-à-corps", price: "9.99", desc: "Hache de lancer mortelle. Silence et précision garantis.", image: "https://placehold.co/600x350/121214/0066ff?text=Hache+Jet", code: "FLASH-CQC-003" },
+            { id: 4, name: "Poing Américain", category: "Corps-à-corps", price: "4.99", desc: "Poing américain en métal trempé. Pour des combats au corps à corps dévastateurs.", image: "https://placehold.co/600x350/121214/0066ff?text=Poing+Am%C3%A9ricain", code: "FLASH-CQC-004" },
+            { id: 5, name: "Katana", category: "Corps-à-corps", price: "14.99", desc: "Katana japonais affûté. L'arme ultime pour les duels et les éliminations rapides.", image: "https://placehold.co/600x350/121214/0066ff?text=Katana", code: "FLASH-CQC-005" },
+
+            // Pistols (98)
+            { id: 6, name: "Pistol Tactique", category: "pistol", price: "12.99", desc: "Pistolet de poing précis et fiable. Idéal pour les engagements à courte distance.", image: "https://placehold.co/600x350/121214/0066ff?text=Pistol+Tactique", code: "FLASH-PIST-001" },
+            { id: 7, name: "Desert Eagle", category: "pistol", price: "24.99", desc: "Le Desert Eagle légendaire. Puissance de feu maximale en version compacte.", image: "https://placehold.co/600x350/121214/0066ff?text=Desert+Eagle", code: "FLASH-PIST-002" },
+            { id: 8, name: "Pistol Silencieux", category: "pistol", price: "15.99", desc: "Pistolet avec silencieux intégré. Pour les opérations furtives.", image: "https://placehold.co/600x350/121214/0066ff?text=Pistol+Silencieux", code: "FLASH-PIST-003" },
+
+            // Mitraillettes (98)
+            { id: 9, name: "MP5 Flash", category: "Mitraillettes", price: "29.99", desc: "Version custom du célèbre MP5. Cadence de tir et précision augmentées.", image: "https://placehold.co/600x350/121214/0066ff?text=MP5+Flash", code: "FLASH-SMG-001" },
+            { id: 10, name: "UMP-45", category: "Mitraillettes", price: "32.99", desc: "UMP-45 optimisé pour les combats en milieu urbain. Puissance et maniabilité.", image: "https://placehold.co/600x350/121214/0066ff?text=UMP-45", code: "FLASH-SMG-002" },
+            { id: 11, name: "P90", category: "Mitraillettes", price: "34.99", desc: "P90 avec chargeur de 50 balles. Idéal pour le suppressive fire.", image: "https://placehold.co/600x350/121214/0066ff?text=P90", code: "FLASH-SMG-003" },
+
+            // Mitrailleuses (9)
+            { id: 12, name: "MG42", category: "Mitrailleuses", price: "59.99", desc: "La célèbre MG42. Une cadence de tir infernale pour dominer le champ de bataille.", image: "https://placehold.co/600x350/121214/0066ff?text=MG42", code: "FLASH-LMG-001" },
+            { id: 13, name: "M249 SAW", category: "Mitrailleuses", price: "64.99", desc: "Mitrailleuse lourde M249. Parfaite pour le soutien et les positions défensives.", image: "https://placehold.co/600x350/121214/0066ff?text=M249+SAW", code: "FLASH-LMG-002" },
+
+            // Fusils d'assaut (144)
+            { id: 14, name: "AK-47 Flash", category: "Fusilsdassaut", price: "39.99", desc: "AK-47 modifié. Puissance brutale et fiabilité à toute épreuve.", image: "https://placehold.co/600x350/121214/0066ff?text=AK-47+Flash", code: "FLASH-AR-001" },
+            { id: 15, name: "M4A1 Tactique", category: "Fusilsdassaut", price: "42.99", desc: "M4A1 optimisé pour la précision. Idéal pour les engagements à moyenne distance.", image: "https://placehold.co/600x350/121214/0066ff?text=M4A1+Tactique", code: "FLASH-AR-002" },
+            { id: 16, name: "SCAR-H", category: "Fusilsdassaut", price: "49.99", desc: "SCAR-H en calibre 7.62. Puissance et précision pour les combats avancés.", image: "https://placehold.co/600x350/121214/0066ff?text=SCAR-H", code: "FLASH-AR-003" },
+            { id: 17, name: "FAMAS", category: "Fusilsdassaut", price: "44.99", desc: "FAMAS français au design unique. Cadence de tir élevée et précision.", image: "https://placehold.co/600x350/121214/0066ff?text=FAMAS", code: "FLASH-AR-004" },
+            { id: 18, name: "AUG A3", category: "Fusilsdassaut", price: "46.99", desc: "Steyr AUG A3 modifié. Design bullpup pour une maniabilité optimale.", image: "https://placehold.co/600x350/121214/0066ff?text=AUG+A3", code: "FLASH-AR-005" },
+
+            // Fusils à pompe (35)
+            { id: 19, name: "Remington 870", category: "Fusilsàpompe", price: "27.99", desc: "Remington 870. Puissance de feu impressionnante à courte portée.", image: "https://placehold.co/600x350/121214/0066ff?text=Remington+870", code: "FLASH-SHOT-001" },
+            { id: 20, name: "SPAS-12", category: "Fusilsàpompe", price: "34.99", desc: "SPAS-12 semi-automatique. Idéal pour les situations de combat rapproché.", image: "https://placehold.co/600x350/121214/0066ff?text=SPAS-12", code: "FLASH-SHOT-002" },
+            { id: 21, name: "Mossberg 590", category: "Fusilsàpompe", price: "29.99", desc: "Mossberg 590 pour les assauts urbains. Fiable et dévastateur.", image: "https://placehold.co/600x350/121214/0066ff?text=Mossberg+590", code: "FLASH-SHOT-003" },
+
+            // Fusils de précision (35)
+            { id: 22, name: "AWM Sniper", category: "Fusilsdeprécision", price: "54.99", desc: "AWM Sniper de précision extrême. Pour les éliminations à très longue distance.", image: "https://placehold.co/600x350/121214/0066ff?text=AWM+Sniper", code: "FLASH-SNIP-001" },
+            { id: 23, name: "M24 Sniper", category: "Fusilsdeprécision", price: "49.99", desc: "M24 Sniper optimisé. Précision et puissance pour les tireurs d'élite.", image: "https://placehold.co/600x350/121214/0066ff?text=M24+Sniper", code: "FLASH-SNIP-002" },
+            { id: 24, name: "Barrett .50", category: "Fusilsdeprécision", price: "69.99", desc: "Barrett M82 .50 cal. L'arme antimatériel ultime pour détruire tout sur son passage.", image: "https://placehold.co/600x350/121214/0066ff?text=Barrett+.50", code: "FLASH-SNIP-003" },
+            { id: 25, name: "Dragunov SVD", category: "Fusilsdeprécision", price: "51.99", desc: "Dragunov SVD russe. Semi-automatique pour un suivi de cible efficace.", image: "https://placehold.co/600x350/121214/0066ff?text=Dragunov+SVD", code: "FLASH-SNIP-004" },
+        ];
+
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        function renderShop() {
+            const grid = document.getElementById('shop-grid');
+            const empty = document.getElementById('shop-empty');
+            
+            let filtered = shopItems;
+            
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(item => item.category === currentFilter);
+            }
+            
+            if (currentSearch.trim()) {
+                const search = currentSearch.toLowerCase().trim();
+                filtered = filtered.filter(item => 
+                    item.name.toLowerCase().includes(search) || 
+                    item.category.toLowerCase().includes(search)
+                );
+            }
+            
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+            
+            grid.innerHTML = filtered.map(item => `
+                <div class="shop-item-card">
+                    <img src="${item.image}" alt="${item.name}" class="item-image" onerror="this.onerror=null; this.src='https://placehold.co/600x350/121214/0066ff?text=${encodeURIComponent(item.name)}';">
+                    <div class="item-content">
+                        <div class="flex items-start justify-between mb-2">
+                            <div>
+                                <span class="item-category"><i class="fas fa-circle text-[6px] mr-1.5"></i> ${item.category}</span>
+                                <h3 class="item-title">${item.name}</h3>
+                            </div>
+                            <span class="item-price">${item.price} €</span>
+                        </div>
+                        <p class="item-desc">${item.desc}</p>
+                        <div class="item-footer">
+                            <span class="item-code">${item.code}</span>
+                            <button onclick="openModal('${item.id}')" class="btn-buy">
+                                <i class="fas fa-shopping-cart mr-1.5"></i> Acheter
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterShop(category) {
+            currentFilter = category;
+            document.querySelectorAll('.shop-tab').forEach(tab => tab.classList.remove('active'));
+            const tabMap = {
+                'all': 'tab-all',
+                'Corps-à-corps': 'tab-Corps-à-corps',
+                'pistol': 'tab-pistol',
+                'Mitraillettes': 'tab-Mitraillettes',
+                'Mitrailleuses': 'tab-Mitrailleuses',
+                'Fusilsdassaut': 'tab-Fusilsdassaut',
+                'Fusilsàpompe': 'tab-Fusilsàpompe',
+                'Fusilsdeprécision': 'tab-Fusilsdeprécision'
+            };
+            const activeTab = document.getElementById(tabMap[category]);
+            if (activeTab) activeTab.classList.add('active');
+            renderShop();
+        }
+
+        function handleSearch() {
+            const searchInput = document.getElementById('shop-search');
+            currentSearch = searchInput.value;
+            renderShop();
+        }
+
+        function openModal(itemId) {
+            const item = shopItems.find(i => i.id === parseInt(itemId));
+            if (!item) return;
+            
+            document.getElementById('modal-title').textContent = item.name;
+            document.getElementById('modal-price').textContent = `${item.price} €`;
+            document.getElementById('modal-desc').textContent = item.desc;
+            document.getElementById('modal-item-code').textContent = item.code;
+            
+            const modal = document.getElementById('shop-modal');
+            modal.classList.remove('hidden');
+            modal.classList.remove('opacity-0');
+            modal.classList.add('opacity-100');
+            document.getElementById('shop-modal-content').classList.remove('scale-95');
+            document.getElementById('shop-modal-content').classList.add('scale-100');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('shop-modal');
+            modal.classList.add('opacity-0');
+            modal.classList.remove('opacity-100');
+            document.getElementById('shop-modal-content').classList.add('scale-95');
+            document.getElementById('shop-modal-content').classList.remove('scale-100');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function copyItemCode() {
+            const code = document.getElementById('modal-item-code').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                showToast('Code copié !', 'success');
+            }).catch(() => {
+                // Fallback
+                const textArea = document.createElement('textarea');
+                textArea.value = code;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showToast('Code copié !', 'success');
+            });
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto glass border border-${type === 'success' ? 'emerald-500' : 'Flash-blue'}/30 rounded-xl p-4 flex items-center gap-3 shadow-lg animate-slide-in`;
+            toast.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle text-emerald-400' : 'info-circle text-Flash-blue'}"></i>
+                <span class="text-sm font-medium">${message}</span>
+                <button onclick="this.parentElement.remove()" class="text-gray-400 hover:text-white ml-auto">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-x-10');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function copyServerIP() {
+            const ip = 'flash.fivem.fr:30120';
+            navigator.clipboard.writeText(ip).then(() => {
+                showToast('IP copiée : ' + ip, 'success');
+            }).catch(() => {
+                const textArea = document.createElement('textarea');
+                textArea.value = ip;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showToast('IP copiée : ' + ip, 'success');
+            });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            menu.classList.toggle('hidden');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        }
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', () => {
+            renderShop();
+        });
+
+        // Gestion du lecteur audio simplifiée
+        let isPlaying = false;
+        let currentTrackIndex = 0;
+        const audio = document.getElementById('audio-player');
+        const tracks = [
+            { title: 'Flash Theme 1', src: 'music/track1.mp3' },
+            { title: 'Flash Theme 2', src: 'music/track2.mp3' },
+            { title: 'Flash Theme 3', src: 'music/track3.mp3' },
+        ];
+
+        function loadTrack(index) {
+            if (tracks[index]) {
+                audio.src = tracks[index].src;
+                document.getElementById('player-title').textContent = tracks[index].title;
+                currentTrackIndex = index;
+            }
+        }
+
+        function togglePlay() {
+            if (audio.src) {
+                if (isPlaying) {
+                    audio.pause();
+                } else {
+                    audio.play();
+                }
+                isPlaying = !isPlaying;
+                document.getElementById('play-icon').className = isPlaying ? 'fas fa-pause ml-0.5' : 'fas fa-play ml-0.5';
+                document.getElementById('player-status').textContent = isPlaying ? 'En écoute' : 'En pause';
+            } else {
+                loadTrack(0);
+                audio.play();
+                isPlaying = true;
+                document.getElementById('play-icon').className = 'fas fa-pause ml-0.5';
+                document.getElementById('player-status').textContent = 'En écoute';
+            }
+        }
+
+        function nextTrack() {
+            const next = (currentTrackIndex + 1) % tracks.length;
+            loadTrack(next);
+            if (isPlaying) {
+                audio.play();
+            }
+        }
+
+        function prevTrack() {
+            const prev = (currentTrackIndex - 1 + tracks.length) % tracks.length;
+            loadTrack(prev);
+            if (isPlaying) {
+                audio.play();
+            }
+        }
+
+        function setVolume(value) {
+            audio.volume = parseFloat(value);
+        }
+
+        let isMinimized = false;
+        function togglePlayerMinimize() {
+            isMinimized = !isMinimized;
+            const player = document.getElementById('cyber-player');
+            const icon = document.getElementById('minimize-icon');
+            const infoControls = document.getElementById('player-info-controls');
+            const disk = document.getElementById('player-disk-container');
+            
+            if (isMinimized) {
+                player.style.padding = '0.5rem';
+                player.style.gap = '0.5rem';
+                infoControls.style.display = 'none';
+                disk.style.width = '2rem';
+                disk.style.height = '2rem';
+                icon.className = 'fas fa-plus';
+                player.style.maxWidth = '4rem';
+            } else {
+                player.style.padding = '1rem';
+                player.style.gap = '1rem';
+                infoControls.style.display = 'flex';
+                disk.style.width = '3rem';
+                disk.style.height = '3rem';
+                icon.className = 'fas fa-minus';
+                player.style.maxWidth = '20rem';
+            }
+        }
+
+        audio.addEventListener('ended', () => {
+            nextTrack();
+        });
+
+        // Load first track
+        loadTrack(0);
+    </script>
+</body>
+</html>
